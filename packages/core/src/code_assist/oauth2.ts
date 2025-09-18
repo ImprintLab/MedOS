@@ -29,17 +29,18 @@ import { AuthType } from '../core/contentGenerator.js';
 import readline from 'node:readline';
 import { QWEN_DIR } from '../utils/paths.js';
 
-//  OAuth Client ID used to initiate OAuth2Client class.
-const OAUTH_CLIENT_ID =
-  '***REMOVED***';
-
-// OAuth Secret value used to initiate OAuth2Client class.
-// Note: It's ok to save this in git because this is an installed application
-// as described here: https://developers.google.com/identity/protocols/oauth2#installed
-// "The process results in a client ID and, in some cases, a client secret,
-// which you embed in the source code of your application. (In this context,
-// the client secret is obviously not treated as a secret.)"
-const OAUTH_CLIENT_SECRET = '***REMOVED***';
+// OAuth Client credentials must be provided via environment variables.
+// This avoids committing sensitive values and satisfies push-protection rules.
+//
+// Set in your environment (or a .env that your runner loads):
+//   GOOGLE_OAUTH_CLIENT_ID
+//   GOOGLE_OAUTH_CLIENT_SECRET
+//
+// If these are not provided, flows that require interactive OAuth may fail with
+// a clear error message. Non-interactive flows (e.g., ADC or cached creds)
+// remain available.
+const OAUTH_CLIENT_ID = process.env['GOOGLE_OAUTH_CLIENT_ID'] || '';
+const OAUTH_CLIENT_SECRET = process.env['GOOGLE_OAUTH_CLIENT_SECRET'] || '';
 
 // OAuth Scopes for Cloud Code authorization.
 const OAUTH_SCOPE = [
