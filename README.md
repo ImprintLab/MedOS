@@ -16,3 +16,4 @@ npm install
 npm install -g .
 medos
 ```
+### Cite
